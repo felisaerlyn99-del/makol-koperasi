@@ -119,21 +119,6 @@ const SB_KEY='sb_publishable_0RR21MbPPJrCnPgh3C5fHA_kvDaoUrK';
    
    alter table orders add column if not exists payment text default 'Tunai / COD';
    alter table orders add column if not exists receipt_no text default '';
-
-   -- Atau jika baru membuat dari awal:
-   create table orders(
-     id bigint primary key,
-     receipt_no text default '',
-     type text,
-     name text,
-     contact text,
-     mail text default '',
-     items text,
-     total numeric default 0,
-     payment text default 'Tunai / COD',
-     status text default 'Baru',
-     date text
-   );
    ===================================================================== */
 </script>
 <script>
@@ -141,7 +126,9 @@ const LOGO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www
 const QR_IMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><rect width="140" height="140" rx="8" fill="#fff"/><g fill="#14532d"><rect x="14" y="14" width="34" height="34" rx="4"/><rect x="20" y="20" width="22" height="22" fill="#fff"/><rect x="25" y="25" width="12" height="12"/><rect x="92" y="14" width="34" height="34" rx="4"/><rect x="98" y="20" width="22" height="22" fill="#fff"/><rect x="103" y="25" width="12" height="12"/><rect x="14" y="92" width="34" height="34" rx="4"/><rect x="20" y="98" width="22" height="22" fill="#fff"/><rect x="25" y="103" width="12" height="12"/><rect x="58" y="16" width="8" height="8"/><rect x="72" y="22" width="10" height="10"/><rect x="56" y="40" width="14" height="8"/><rect x="16" y="58" width="12" height="10"/><rect x="38" y="60" width="10" height="14"/><rect x="60" y="58" width="20" height="20" rx="3"/><rect x="92" y="58" width="12" height="12"/><rect x="112" y="64" width="14" height="14"/><rect x="60" y="92" width="12" height="12"/><rect x="80" y="98" width="16" height="10"/><rect x="104" y="92" width="20" height="14"/><rect x="64" y="114" width="24" height="12"/><rect x="98" y="114" width="26" height="12"/></g></svg>');
 const img=(c,t)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${c}"/><text x="200" y="165" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">${t}</text></svg>`);
 
-const CATS=['Kelapa Segar','Jagung & Pangan','Produk Turunan'];
+// KATEGORI PRODUK (Termasuk Pupuk dan Racun)
+const CATS=['Kelapa Segar','Jagung & Pangan','Produk Turunan','Pupuk','Racun'];
+
 const PAY_METHODS=[
   {id:'Transfer Bank',icon:'🏦',label:'Transfer Bank',desc:'Bank BRI: 0123-01-004567-53-8 a.n. Koperasi Makol Maju Bersama',acc:'012301004567538'},
   {id:'QRIS',icon:'📱',label:'QRIS Instan',desc:'Scan QRIS resmi Koperasi Makol (mendukung semua bank & e-wallet)',qr:true},
@@ -208,8 +195,8 @@ function list(){let a=D.products.filter(p=>(!cat||p.cat===cat)&&(p.name+p.desc).
 if(sort==='lo')a.sort((x,y)=>x.price-y.price);else if(sort==='hi')a.sort((x,y)=>y.price-x.price);else a.sort((x,y)=>y.id-x.id);
 return a.length?`<div class="grid">${a.map(pcard).join('')}</div>`:`<div class="card empty" style="margin-top:20px"><div class="ic">!</div><p><b>Produk tidak ditemukan.</b></p><p class="sub">Ubah kata kunci atau pilih kategori lain.</p></div>`}
 
-function pProduk(){return `<div class="ey">Katalog Agrikultur</div><h1>Hasil Bumi & Komoditas Koperasi</h1><p class="sub">Dapatkan hasil panen segar langsung dari tangan petani produsen binaan Makol.</p>
-<div class="card"><div class="bar"><input id="q" placeholder="Cari produk (contoh: Kelapa Bulat, Jagung Manis)..." value="${esc(q)}" oninput="q=this.value;rl()"><select onchange="sort=this.value;rl()"><option value="new" ${sort==='new'?'selected':''}>Terbaru</option><option value="lo" ${sort==='lo'?'selected':''}>Harga terendah</option><option value="hi" ${sort==='hi'?'selected':''}>Harga tertinggi</option></select></div>
+function pProduk(){return `<div class="ey">Katalog Agrikultur</div><h1>Hasil Bumi & Sarana Tani</h1><p class="sub">Dapatkan hasil panen segar serta kebutuhan pupuk dan racun pertanian dari Koperasi Makol.</p>
+<div class="card"><div class="bar"><input id="q" placeholder="Cari produk (contoh: Kelapa Bulat, Pupuk Urea, Racun Rumput)..." value="${esc(q)}" oninput="q=this.value;rl()"><select onchange="sort=this.value;rl()"><option value="new" ${sort==='new'?'selected':''}>Terbaru</option><option value="lo" ${sort==='lo'?'selected':''}>Harga terendah</option><option value="hi" ${sort==='hi'?'selected':''}>Harga tertinggi</option></select></div>
 <div class="chips">Kategori: <button class="chip ${!cat?'on':''}" onclick="cat='';render()">Semua Kategori</button>${CATS.map(c=>`<button class="chip ${cat===c?'on':''}" onclick="cat='${c.replace(/'/g,'')}';render()">${c}</button>`).join('')}</div></div><div id="pl">${list()}</div>`}
 function rl(){$('pl').innerHTML=list()}
 function pBeranda(){return `<div class="hero"><div class="ey" style="color:#86efac">Koperasi Produsen</div><h1>${esc(D.site.name)} — ${esc(D.site.tag)}</h1><p>${esc(D.site.about)}</p><button class="btn l" onclick="go('produk')">Lihat Produk</button></div><h2>Produk Terbaru</h2><div class="grid" style="margin-top:0">${[...D.products].sort((a,b)=>b.id-a.id).slice(0,3).map(pcard).join('')}</div>`}
