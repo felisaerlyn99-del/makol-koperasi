@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Koperasi Makol — Makol Maju Bersama</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#14532d;--g2:#1b6b3a;--r:#c4161c;--bg:#f5f5f3;--c:#fff;--t:#171717;--m:#6b7280;--b:#e5e7eb;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);box-sizing:border-box;padding-top:var(--sat);padding-bottom:var(--sab)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101412;--c:#181d1a;--t:#ecefed;--m:#9aa39e;--b:#2a322d}}
+:root[data-theme="dark"]{--bg:#101412;--c:#181d1a;--t:#ecefed;--m:#9aa39e;--b:#2a322d}
+html{scroll-padding-top:var(--sat)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.w{max-width:912px;margin:0 auto;padding:0 16px}
+header{background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:var(--sat);z-index:5}
+.hd{display:flex;align-items:center;gap:16px;height:58px;flex-wrap:wrap}
+.brand{display:flex;gap:8px;align-items:center}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.brand b{display:block;font-size:13px;color:var(--g);line-height:1.1;font-weight:800}
+.brand small{font-size:8px;color:var(--r);font-weight:700;letter-spacing:.03em}
+nav{display:flex;gap:2px;margin:0 auto;font-size:11px}
+nav a{padding:6px 12px;border-radius:6px;color:var(--t)}
+nav a.on{background:var(--bg);font-weight:600}
+.hr{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--b);background:var(--c);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.d{color:var(--r);border-color:var(--r)}
+.btn.l{padding:9px 18px;font-size:13px}
+.cart{position:relative;cursor:pointer;font-size:15px;background:none;border:0}
+.cart i{position:absolute;top:-6px;right:-8px;background:var(--r);color:#fff;font:700 9px/1 sans-serif;border-radius:9px;padding:2px 4px;font-style:normal}
+main{min-height:60vh;padding:28px 0 48px}
+.ey{font-size:9px;font-weight:700;color:var(--g);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:28px;margin:4px 0 2px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 10px}
+.sub{font-size:11px;color:var(--m);margin:0 0 20px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px}
+.bar{display:flex;gap:10px;margin-bottom:12px}
+.bar input{flex:1}
+input,select,textarea{border:1px solid var(--b);background:var(--c);border-radius:8px;padding:9px 12px;font-size:12px;width:100%}
+select{width:auto}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--m)}
+.chip{border:0;background:var(--bg);border-radius:20px;padding:5px 12px;font-size:10px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--g);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.pr{background:var(--c);border:1px solid var(--b);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pr img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.pr div{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pr small{color:var(--g);font-weight:700;font-size:9px;text-transform:uppercase}
+.pr b{font-size:13px}.pr p{margin:0;font-size:11px;color:var(--m);flex:1}
+.pr .pc{font-weight:800;color:var(--g);font-size:14px}
+.empty{text-align:center;padding:28px 0}
+.empty .ic{width:30px;height:30px;border:2px solid var(--r);color:var(--r);border-radius:50%;display:inline-grid;place-items:center;font-weight:800;margin-bottom:10px}
+footer{background:var(--g);color:#fff;border-top:3px solid var(--r);padding:40px 0 20px;font-size:11px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:24px}
+footer h4{font-size:10px;color:#86efac;margin:0 0 10px;letter-spacing:.04em}
+footer a{display:block;margin:6px 0;opacity:.92}
+.fl{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.fl img{width:46px;height:46px;border-radius:8px;background:#fff;padding:3px;object-fit:cover}
+.copy{margin-top:28px;font-size:9px;opacity:.7}
+.mo{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:20;padding:16px}
+.mb{background:var(--c);border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow:auto}
+.mb label,.f label{display:block;font-size:11px;font-weight:600;margin:10px 0 4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--b);vertical-align:middle}
+th{font-size:10px;color:var(--m)}
+td img{width:42px;height:42px;border-radius:6px;object-fit:cover}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10px;border-radius:10px;padding:2px 8px;background:var(--bg);font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%);background:var(--g);color:#fff;padding:9px 16px;border-radius:8px;z-index:30;font-size:12px}
+.hero{background:var(--g);color:#fff;border-radius:14px;padding:32px;margin-bottom:24px}
+.hero h1{font-size:32px;max-width:520px}.hero p{max-width:480px;opacity:.9}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:6px}
+.st .card b{font-size:20px;display:block}
+@media(max-width:720px){nav{order:3;width:100%;overflow-x:auto;margin:0}.fg{grid-template-columns:1fr 1fr}.hd{height:auto;padding:8px 0}.bar{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="w hd" id="hd"></div></header>
+<main><div class="w" id="app"></div></main>
+<footer><div class="w" id="ft"></div></footer>
+<div id="ov"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* =====================================================================
+   KONFIGURASI SUPABASE — tempel API Anda di dua baris ini saja
+   (Supabase > Project Settings > API)
+   ===================================================================== */
+const SB_URL='GANTI_DENGAN_PROJECT_URL';
+const SB_KEY='GANTI_DENGAN_ANON_KEY';
+/* =====================================================================
+   SQL DATABASE (jalankan sekali di Supabase > SQL Editor, bukan di browser)
+-- Jalankan di Supabase: SQL Editor > New query > Run
+create table products(id bigint primary key,name text,cat text,price numeric,unit text,stock int default 0,"desc" text,img text);
+create table tools(id bigint primary key,name text,price numeric,unit text,img text);
+create table orders(id bigint primary key,type text,name text,contact text,mail text default '',items text,total numeric default 0,status text default 'Baru',date text);
+create table members(id bigint primary key,uid uuid unique references auth.users on delete set null,name text,email text,phone text,date text);
+create table site(id int primary key,name text,tag text,logo text,email text,addr text,about text);
+create table admins(uid uuid primary key references auth.users on delete cascade);
+
+create function is_admin() returns boolean language sql stable security definer set search_path=public as
+$$ select exists(select 1 from admins where uid=auth.uid()) $$;
+create function dec_stock(pid bigint,n int) returns void language sql security definer set search_path=public as
+$$ update products set stock=greatest(0,stock-n) where id=pid $$;
+
+alter table products enable row level security; alter table tools enable row level security;
+alter table orders enable row level security; alter table members enable row level security;
+alter table site enable row level security; alter table admins enable row level security;
+
+create policy "baca publik" on products for select using(true);
+create policy "baca publik" on tools for select using(true);
+create policy "baca publik" on site for select using(true);
+create policy "admin kelola" on products for all using(is_admin()) with check(is_admin());
+create policy "admin kelola" on tools for all using(is_admin()) with check(is_admin());
+create policy "admin kelola" on site for all using(is_admin()) with check(is_admin());
+create policy "admin kelola" on orders for all using(is_admin()) with check(is_admin());
+create policy "admin kelola" on members for all using(is_admin()) with check(is_admin());
+create policy "siapa saja memesan" on orders for insert with check(true);
+create policy "pembeli lihat pesanannya" on orders for select using(lower(mail)=lower(coalesce(auth.jwt()->>'email','')));
+create policy "anggota lihat dirinya" on members for select using(uid=auth.uid());
+create policy "anggota daftar" on members for insert with check(uid=auth.uid());
+create policy "admin cek diri" on admins for select using(uid=auth.uid());
+
+insert into site values(1,'KOPERASI MAKOL','MAKOL MAJU BERSAMA',null,'info@koperasimakol.id','Kantor Operasional Koperasi Makol, Indonesia','Wadah terintegrasi bagi para petani dan produsen agrikultur untuk memasarkan hasil bumi unggulan serta menyediakan akses penyewaan mesin dan alat pertanian modern secara transparan, adil, dan berdaya guna.');
+insert into products(id,name,cat,price,unit,stock,"desc") values
+(1,'Kelapa Bulat','Kelapa Segar',6000,'butir',500,'Kelapa bulat tua pilihan, langsung dari kebun petani binaan.'),
+(2,'Kelapa Muda','Kelapa Segar',9000,'butir',200,'Kelapa muda segar, air manis dan daging lembut.'),
+(3,'Jagung Manis','Jagung & Pangan',12000,'kg',300,'Jagung manis segar dipetik saat pagi hari.'),
+(4,'Jagung Pipil Kering','Jagung & Pangan',7500,'kg',800,'Jagung pipil kering untuk pakan dan olahan pangan.'),
+(5,'Minyak Kelapa Murni','Produk Turunan',45000,'botol 500 ml',80,'Minyak kelapa murni hasil olahan anggota koperasi.'),
+(6,'Kopra Kering','Produk Turunan',11000,'kg',400,'Kopra kering mutu baik siap olah.');
+insert into tools values(1,'Traktor Tangan',150000,'hari',null),(2,'Mesin Pemipil Jagung',100000,'hari',null),(3,'Mesin Pengupas Kelapa',80000,'hari',null);
+
+-- Setelah membuat user admin di Authentication > Users, jadikan dia admin (ganti emailnya):
+-- insert into admins select id from auth.users where email='emailadmin@anda.com';
+
+   ===================================================================== */
+</script>
+<script>
+const LOGO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#c4161c" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="#14532d"/><path d="M50 22c14 10 18 26 0 52-18-26-14-42 0-52z" fill="#fff"/><circle cx="50" cy="50" r="7" fill="#c4161c"/></svg>');
+const img=(c,t)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${c}"/><text x="200" y="165" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">${t}</text></svg>`);
+const CATS=['Kelapa Segar','Jagung & Pangan','Produk Turunan'];
+const DEF={site:{name:'KOPERASI MAKOL',tag:'MAKOL MAJU BERSAMA',logo:LOGO,email:'info@koperasimakol.id',addr:'Kantor Operasional Koperasi Makol, Indonesia',wa:'',about:'Wadah terintegrasi bagi para petani dan produsen agrikultur untuk memasarkan hasil bumi unggulan serta menyediakan akses penyewaan mesin dan alat pertanian modern secara transparan, adil, dan berdaya guna.'},
+products:[],tools:[],orders:[],members:[]};
+let D,user=null,cart=[],q='',cat='',sort='new',tab='produk',viewAs=null;
+D=JSON.parse(JSON.stringify(DEF));
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const PH=img('#9ca3af','Foto'),TBL=['products','tools','orders','members'];let snap={};
+const cl=x=>JSON.parse(JSON.stringify(x));
+async function load(){
+ for(const t of TBL){const r=await sb.from(t).select('*').order('id');if(r.error){toast('Gagal memuat '+t);continue}D[t]=r.data;snap[t]=cl(r.data)}
+ const s=await sb.from('site').select('*').eq('id',1).maybeSingle();
+ if(s.data){const{id,...v}=s.data;Object.keys(v).forEach(k=>{if(v[k]!=null)D.site[k]=v[k]})}
+ render()}
+async function sync(){
+ for(const t of (isA()?TBL:['orders'])){const old=snap[t]||[];
+  const ch=D[t].filter(x=>JSON.stringify(x)!==JSON.stringify(old.find(o=>o.id===x.id)));
+  const del=isA()?old.filter(o=>!D[t].some(x=>x.id===o.id)).map(o=>o.id):[];
+  let e;if(ch.length)e=(await(isA()?sb.from(t).upsert(ch):sb.from(t).insert(ch))).error;
+  if(!e&&del.length)e=(await sb.from(t).delete().in('id',del)).error;
+  if(e)toast('Gagal menyimpan: '+e.message);else snap[t]=cl(D[t])}
+ if(isA()){const e=(await sb.from('site').upsert({id:1,...D.site})).error;if(e)toast('Gagal simpan pengaturan')}}
+async function who(){const{data:{session}}=await sb.auth.getSession();user=null;
+ if(session){const u=session.user,a=await sb.from('admins').select('uid').eq('uid',u.id).maybeSingle();
+  if(a.data)user={role:'admin',name:'Admin',email:u.email};
+  else{const m=await sb.from('members').select('*').eq('uid',u.id).maybeSingle();if(m.data)user={role:'member',name:m.data.name,email:m.data.email,id:m.data.id}}}
+ await load()}
+const save=()=>{sync()};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const isA=()=>user&&user.role==='admin';
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function modal(h){$('ov').innerHTML=h?`<div class="mo" onclick="if(event.target===this)modal()"><div class="mb">${h}</div></div>`:''}
+function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};i.src=r.result};r.readAsDataURL(file)}
+function pick(cb,max=640){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>f.files[0]&&shrink(f.files[0],max,cb);f.click()}
+const pg=()=>(location.hash.slice(1)||'beranda');
+function go(p){location.hash=p}
+function head(){const s=D.site,p=pg(),n=[['beranda','Beranda'],['tentang','Tentang Kami'],['produk','Produk'],['sewa','Penyewaan Alat'],['kontak','Kontak']];
+$('hd').innerHTML=`<a class="brand" href="#beranda"><img src="${esc(s.logo)}" alt="Logo"><span><b>${esc(s.name)}</b><small>${esc(s.tag)}</small></span></a>
+<nav>${n.map(a=>`<a href="#${a[0]}" class="${p===a[0]?'on':''}">${a[1]}</a>`).join('')}</nav>
+<div class="hr"><button class="cart" onclick="showCart()" aria-label="Keranjang">🛒${cart.length?`<i>${cart.reduce((a,c)=>a+c.n,0)}</i>`:''}</button>
+${user?`${isA()?'<a class="btn" href="#admin">Admin</a>':'<a class="btn" href="#akun">Akun</a>'}<button class="btn p" onclick="logout()">Keluar</button>`:`<button class="btn" onclick="loginM()">Masuk</button><button class="btn p" onclick="regM()">Daftar Anggota</button>`}</div>`;
+$('ft').innerHTML=`<div class="fg"><div><div class="fl"><img src="${esc(s.logo)}" alt=""><div><b style="font-size:13px">${esc(s.name)}</b><br><small>${esc(s.tag)} — KOPERASI PRODUSEN</small></div></div><p style="max-width:320px">${esc(s.about)}</p></div>
+<div><h4>KATALOG PRODUK</h4>${CATS.map(c=>`<a onclick="cat='${c.replace(/'/g,'')}';go('produk');render()">${c}</a>`).join('')}<a onclick="cat='';go('produk');render()">Semua Produk</a></div>
+<div><h4>LAYANAN & INFO</h4><a href="#sewa">Sewa Alat Pertanian</a><a href="#tentang">Tentang Koperasi</a><a onclick="regM()">Daftar Anggota Baru</a><a href="#kontak">Kontak & Lokasi</a></div>
+<div><h4>HUBUNGI KAMI</h4><a>${esc(s.addr)}</a><a>${esc(s.email)}</a></div></div><div class="copy">© 2026 Koperasi Produsen Makol Maju Bersama. Hak Cipta Dilindungi.</div>`}
+function pcard(p){return `<div class="pr"><img src="${esc(p.img||PH)}" alt="${esc(p.name)}"><div><small>${esc(p.cat)}</small><b>${esc(p.name)}</b><p>${esc(p.desc)}</p><span class="pc">${rp(p.price)} <small style="color:var(--m);text-transform:none;font-weight:500">/ ${esc(p.unit)}</small></span><button class="btn p" ${p.stock<=0?'disabled':''} onclick="add(${p.id})">${p.stock<=0?'Stok habis':'+ Keranjang'}</button></div></div>`}
+function list(){let a=D.products.filter(p=>(!cat||p.cat===cat)&&(p.name+p.desc).toLowerCase().includes(q.toLowerCase()));
+if(sort==='lo')a.sort((x,y)=>x.price-y.price);else if(sort==='hi')a.sort((x,y)=>y.price-x.price);else a.sort((x,y)=>y.id-x.id);
+return a.length?`<div class="grid">${a.map(pcard).join('')}</div>`:`<div class="card empty" style="margin-top:20px"><div class="ic">!</div><p><b>Produk tidak ditemukan.</b></p><p class="sub">Ubah kata kunci atau pilih kategori lain.</p></div>`}
+function pProduk(){return `<div class="ey">Katalog Agrikultur</div><h1>Hasil Bumi & Komoditas Koperasi</h1><p class="sub">Dapatkan hasil panen segar langsung dari tangan petani produsen binaan Makol.</p>
+<div class="card"><div class="bar"><input id="q" placeholder="Cari produk (contoh: Kelapa Bulat, Jagung Manis)..." value="${esc(q)}" oninput="q=this.value;rl()"><select onchange="sort=this.value;rl()"><option value="new" ${sort==='new'?'selected':''}>Terbaru</option><option value="lo" ${sort==='lo'?'selected':''}>Harga terendah</option><option value="hi" ${sort==='hi'?'selected':''}>Harga tertinggi</option></select></div>
+<div class="chips">Kategori: <button class="chip ${!cat?'on':''}" onclick="cat='';render()">Semua Kategori</button>${CATS.map(c=>`<button class="chip ${cat===c?'on':''}" onclick="cat='${c.replace(/'/g,'')}';render()">${c}</button>`).join('')}</div></div><div id="pl">${list()}</div>`}
+function rl(){$('pl').innerHTML=list()}
+function pBeranda(){return `<div class="hero"><div class="ey" style="color:#86efac">Koperasi Produsen</div><h1>${esc(D.site.name)} — ${esc(D.site.tag)}</h1><p>${esc(D.site.about)}</p><button class="btn l" onclick="go('produk')">Lihat Produk</button></div><h2>Produk Terbaru</h2><div class="grid" style="margin-top:0">${[...D.products].sort((a,b)=>b.id-a.id).slice(0,3).map(pcard).join('')}</div>`}
+function pTentang(){return `<div class="ey">Tentang Kami</div><h1>Koperasi Makol</h1><p class="sub">${esc(D.site.tag)}</p><div class="card"><p>${esc(D.site.about)}</p><p>Anggota: <b>${D.members.length}</b> terdaftar · Produk: <b>${D.products.length}</b> item.</p></div>`}
+function pSewa(){return `<div class="ey">Layanan</div><h1>Penyewaan Alat Pertanian</h1><p class="sub">Sewa mesin dan alat pertanian modern dengan tarif transparan.</p><div class="grid" style="margin-top:0">${D.tools.map(t=>`<div class="pr"><img src="${esc(t.img||PH)}" alt=""><div><b>${esc(t.name)}</b><span class="pc">${rp(t.price)} <small style="color:var(--m);font-weight:500">/ ${esc(t.unit)}</small></span><button class="btn p" onclick="rent(${t.id})">Ajukan sewa</button></div></div>`).join('')}</div>`}
+function pKontak(){return `<div class="ey">Kontak</div><h1>Hubungi Kami</h1><p class="sub">${esc(D.site.addr)} · ${esc(D.site.email)}</p><div class="card f" style="max-width:480px"><label>Nama</label><input id="kn"><label>Email / WhatsApp</label><input id="kk"><label>Pesan</label><textarea id="kp" rows="4"></textarea><p><button class="btn p l" onclick="sendMsg()">Kirim pesan</button></p></div>`}
+function sendMsg(){const n=$('kn').value.trim(),p=$('kp').value.trim();if(!n||!p)return toast('Isi nama dan pesan');D.orders.push({id:Date.now(),type:'Pesan',name:n,contact:$('kk').value,items:p,total:0,status:'Baru',date:new Date().toLocaleDateString('id-ID'),mail:''});save();toast('Pesan terkirim');go('beranda')}
+function add(id){const p=D.products.find(x=>x.id===id),c=cart.find(x=>x.id===id);if(c)c.n++;else cart.push({id,n:1});head();toast(p.name+' ditambahkan')}
+function showCart(){const rows=cart.map(c=>{const p=D.products.find(x=>x.id===c.id);return p?`<div class="row" style="justify-content:space-between;margin:8px 0"><span>${esc(p.name)} × ${c.n}</span><span>${rp(p.price*c.n)} <button class="btn d" onclick="rm(${c.id})">Hapus</button></span></div>`:''}).join('');
+const tot=cart.reduce((a,c)=>{const p=D.products.find(x=>x.id===c.id);return a+(p?p.price*c.n:0)},0);
+modal(`<h2>Keranjang</h2>${rows||'<p class="sub">Keranjang masih kosong. Tambahkan produk dari katalog.</p>'}${cart.length?`<p><b>Total: ${rp(tot)}</b></p><label>Nama pembeli</label><input id="cn" value="${esc(user?.name||'')}"><label>WhatsApp / Telepon</label><input id="cw"><p><button class="btn p l" onclick="checkout(${tot})">Pesan sekarang</button></p>`:''}<button class="btn" onclick="modal()">Tutup</button>`)}
+function rm(id){cart=cart.filter(c=>c.id!==id);head();showCart()}
+function checkout(tot){const n=$('cn').value.trim(),w=$('cw').value.trim();if(!n||!w)return toast('Isi nama dan kontak');
+D.orders.push({id:Date.now(),type:'Produk',name:n,contact:w,mail:user?.email||'',items:cart.map(c=>{const p=D.products.find(x=>x.id===c.id);if(p){p.stock=Math.max(0,p.stock-c.n);sb.rpc('dec_stock',{pid:p.id,n:c.n})}return p.name+' ×'+c.n}).join(', '),total:tot,status:'Baru',date:new Date().toLocaleDateString('id-ID')});save();cart=[];head();modal();toast('Pesanan diterima')}
+function rent(id){const t=D.tools.find(x=>x.id===id);modal(`<h2>Sewa ${esc(t.name)}</h2><label>Nama</label><input id="rn" value="${esc(user?.name||'')}"><label>WhatsApp / Telepon</label><input id="rw"><label>Jumlah hari</label><input id="rd" type="number" min="1" value="1"><p><button class="btn p l" onclick="doRent(${id})">Kirim pengajuan</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+function doRent(id){const t=D.tools.find(x=>x.id===id),d=+$('rd').value||1,n=$('rn').value.trim();if(!n)return toast('Isi nama');D.orders.push({id:Date.now(),type:'Sewa',name:n,contact:$('rw').value,mail:user?.email||'',items:t.name+' · '+d+' '+t.unit,total:t.price*d,status:'Baru',date:new Date().toLocaleDateString('id-ID')});save();modal();toast('Pengajuan terkirim')}
+function loginM(){modal(`<h2>Masuk</h2><label>Email</label><input id="le" type="email"><label>Kata sandi</label><input id="lp" type="password"><p><button class="btn p l" onclick="doLogin()">Masuk</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error)return toast('Email atau kata sandi salah');modal();await who();go(isA()?'admin':'akun')}
+async function logout(){await sb.auth.signOut();viewAs=null;await who();go('beranda')}
+function regM(){modal(`<h2>Daftar Anggota</h2><label>Nama lengkap</label><input id="rn"><label>Email</label><input id="re" type="email"><label>WhatsApp / Telepon</label><input id="rt"><label>Kata sandi</label><input id="rp" type="password"><p><button class="btn p l" onclick="doReg()">Daftar</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+async function doReg(){const n=$('rn').value.trim(),e=$('re').value.trim(),p=$('rp').value;if(!n||!e||p.length<6)return toast('Lengkapi data (sandi min. 6 karakter)');
+const r=await sb.auth.signUp({email:e,password:p});if(r.error)return toast(r.error.message);if(!r.data.session)return toast('Cek email untuk konfirmasi, lalu masuk');
+const x=await sb.from('members').insert({id:Date.now(),uid:r.data.user.id,name:n,email:e,phone:$('rt').value,date:new Date().toLocaleDateString('id-ID')});if(x.error)return toast(x.error.message);modal();await who();go('akun')}
+function pAkun(){const u=viewAs?D.members.find(m=>m.id===viewAs):(user&&user.role==='member'?D.members.find(m=>m.id===user.id):null);
+if(!user)return `<div class="card empty"><p>Masuk untuk melihat dashboard pembeli.</p><button class="btn p" onclick="loginM()">Masuk</button></div>`;
+if(!u)return `<div class="card empty"><p>Pilih pembeli dari panel admin.</p><a class="btn" href="#admin">Ke admin</a></div>`;
+const os=D.orders.filter(o=>o.mail&&o.mail.toLowerCase()===u.email.toLowerCase());
+return `${viewAs?`<div class="card row" style="background:#fff7ed;margin-bottom:12px;justify-content:space-between">Mode admin: dashboard ${esc(u.name)}<button class="btn" onclick="viewAs=null;go('admin')">Kembali ke admin</button></div>`:''}<div class="ey">Dashboard Pembeli</div><h1>Halo, ${esc(u.name)}</h1><p class="sub">${esc(u.email)} · ${esc(u.phone||'-')}</p>
+<div class="st"><div class="card"><b>${os.length}</b>Pesanan</div><div class="card"><b>${rp(os.reduce((a,o)=>a+o.total,0))}</b>Total belanja</div></div>
+<div class="card tbl" style="margin-top:12px"><h2>Riwayat pesanan</h2>${os.length?`<table><tr><th>Tanggal</th><th>Jenis</th><th>Rincian</th><th>Total</th><th>Status</th></tr>${os.map(o=>`<tr><td>${o.date}</td><td>${o.type}</td><td>${esc(o.items)}</td><td>${rp(o.total)}</td><td><span class="tag">${o.status}</span></td></tr>`).join('')}</table>`:'<p class="sub">Belum ada pesanan. Pilih produk di katalog untuk mulai.</p>'}</div>`}
+const ST=['Baru','Diproses','Dikirim','Selesai','Dibatalkan'];
+function pAdmin(){if(!isA())return `<div class="card empty"><p><b>Halaman ini khusus admin.</b></p><button class="btn p" onclick="loginM()">Masuk sebagai admin</button></div>`;
+const T=[['produk','Produk'],['pesanan','Pesanan'],['pembeli','Pembeli'],['alat','Alat sewa'],['situs','Pengaturan & Foto']];
+return `<div class="ey">Panel Admin</div><h1>Kelola Koperasi</h1><div class="st"><div class="card"><b>${D.products.length}</b>Produk</div><div class="card"><b>${D.orders.filter(o=>o.status==='Baru').length}</b>Pesanan baru</div><div class="card"><b>${D.members.length}</b>Anggota</div><div class="card"><b>${rp(D.orders.filter(o=>o.status==='Selesai').reduce((a,o)=>a+o.total,0))}</b>Pendapatan selesai</div></div>
+<div class="tabs">${T.map(t=>`<button class="chip ${tab===t[0]?'on':''}" style="font-size:12px;padding:7px 14px" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div><div class="card tbl">${aTab()}</div>`}
+function aTab(){
+if(tab==='produk')return `<div class="row" style="justify-content:space-between"><h2>Produk</h2><button class="btn p" onclick="editP()">+ Tambah produk</button></div><table><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr>${D.products.map(p=>`<tr><td><img src="${esc(p.img||PH)}" alt=""></td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${rp(p.price)}/${esc(p.unit)}</td><td>${p.stock}</td><td class="row"><button class="btn" onclick="editP(${p.id})">Edit</button><button class="btn d" onclick="delP(${p.id})">Hapus</button></td></tr>`).join('')}</table>`;
+if(tab==='pesanan')return `<h2>Pesanan, sewa & pesan masuk</h2>${D.orders.length?`<table><tr><th>Tanggal</th><th>Jenis</th><th>Pembeli</th><th>Rincian</th><th>Total</th><th>Status</th><th></th></tr>${[...D.orders].reverse().map(o=>`<tr><td>${o.date}</td><td>${o.type}</td><td>${esc(o.name)}<br><small>${esc(o.contact)}</small></td><td>${esc(o.items)}</td><td>${rp(o.total)}</td><td><select onchange="setSt(${o.id},this.value)">${ST.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn d" onclick="delO(${o.id})">Hapus</button></td></tr>`).join('')}</table>`:'<p class="sub">Belum ada pesanan masuk.</p>'}`;
+if(tab==='pembeli')return `<div class="row" style="justify-content:space-between"><h2>Pembeli & anggota</h2><button class="btn p" onclick="editM()">+ Tambah anggota</button></div>${D.members.length?`<table><tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Pesanan</th><th></th></tr>${D.members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.phone||'-')}</td><td>${D.orders.filter(o=>o.mail&&o.mail.toLowerCase()===m.email.toLowerCase()).length}</td><td class="row"><button class="btn p" onclick="viewAs=${m.id};go('akun')">Dashboard</button><button class="btn" onclick="editM(${m.id})">Edit</button><button class="btn d" onclick="delM(${m.id})">Hapus</button></td></tr>`).join('')}</table>`:'<p class="sub">Belum ada anggota terdaftar.</p>'}`;
+if(tab==='alat')return `<div class="row" style="justify-content:space-between"><h2>Alat sewa</h2><button class="btn p" onclick="editT()">+ Tambah alat</button></div><table><tr><th></th><th>Nama</th><th>Tarif</th><th></th></tr>${D.tools.map(t=>`<tr><td><img src="${esc(t.img||PH)}" alt=""></td><td>${esc(t.name)}</td><td>${rp(t.price)}/${esc(t.unit)}</td><td class="row"><button class="btn" onclick="editT(${t.id})">Edit</button><button class="btn d" onclick="D.tools=D.tools.filter(x=>x.id!==${t.id});save();render()">Hapus</button></td></tr>`).join('')}</table>`;
+const s=D.site;return `<h2>Pengaturan situs</h2><div class="row" style="margin-bottom:12px"><img src="${esc(s.logo)}" style="width:72px;height:72px;border-radius:50%;object-fit:cover" alt="Logo"><div><b>Foto profil / logo web</b><br><button class="btn" onclick="pick(d=>{D.site.logo=d;save();render()},256)">Ganti foto</button> <button class="btn" onclick="D.site.logo=LOGO;save();render()">Reset</button></div></div><div class="f" style="max-width:480px"><label>Nama koperasi</label><input id="sn" value="${esc(s.name)}"><label>Slogan</label><input id="st" value="${esc(s.tag)}"><label>Email</label><input id="se" value="${esc(s.email)}"><label>Alamat</label><input id="sa" value="${esc(s.addr)}"><label>Deskripsi</label><textarea id="sd" rows="4">${esc(s.about)}</textarea><p><button class="btn p l" onclick="saveS()">Simpan perubahan</button></p></div>`}
+function saveS(){Object.assign(D.site,{name:$('sn').value,tag:$('st').value,email:$('se').value,addr:$('sa').value,about:$('sd').value});save();render();toast('Tersimpan')}
+let tmp='';
+function editP(id){const p=id?D.products.find(x=>x.id===id):{name:'',cat:CATS[0],price:0,unit:'kg',stock:0,desc:'',img:img('#2f7d4f','Foto produk')};tmp=p.img;
+modal(`<h2>${id?'Edit':'Tambah'} produk</h2><div class="row"><img id="pi" src="${esc(p.img||PH)}" style="width:96px;height:72px;object-fit:cover;border-radius:8px" alt=""><button class="btn" onclick="pick(d=>{tmp=d;$('pi').src=d})">Ganti foto produk</button></div><label>Nama</label><input id="pn" value="${esc(p.name)}"><label>Kategori</label><select id="pc" style="width:100%">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select><div class="row"><div style="flex:1"><label>Harga (Rp)</label><input id="pp" type="number" value="${p.price}"></div><div style="flex:1"><label>Satuan</label><input id="pu" value="${esc(p.unit)}"></div><div style="flex:1"><label>Stok</label><input id="ps" type="number" value="${p.stock}"></div></div><label>Deskripsi</label><textarea id="pd" rows="3">${esc(p.desc)}</textarea><p><button class="btn p l" onclick="saveP(${id||0})">Simpan</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+function saveP(id){const o={name:$('pn').value.trim(),cat:$('pc').value,price:+$('pp').value,unit:$('pu').value,stock:+$('ps').value,desc:$('pd').value,img:tmp};if(!o.name)return toast('Nama wajib diisi');
+if(id)Object.assign(D.products.find(x=>x.id===id),o);else D.products.push({id:Date.now(),...o});save();modal();render();toast('Produk tersimpan')}
+function delP(id){if(confirmDel('produk',()=>{D.products=D.products.filter(x=>x.id!==id);save();render()}));}
+function confirmDel(w,fn){modal(`<h2>Hapus ${w}?</h2><p class="sub">Tindakan ini tidak bisa dibatalkan.</p><button class="btn d l" id="cd">Ya, hapus</button> <button class="btn l" onclick="modal()">Batal</button>`);$('cd').onclick=()=>{fn();modal()};return 1}
+function delO(id){confirmDel('pesanan',()=>{D.orders=D.orders.filter(x=>x.id!==id);save();render()})}
+function delM(id){confirmDel('anggota',()=>{D.members=D.members.filter(x=>x.id!==id);save();render()})}
+function setSt(id,v){D.orders.find(x=>x.id===id).status=v;save();toast('Status diperbarui')}
+function editM(id){const m=id?D.members.find(x=>x.id===id):{name:'',email:'',phone:''};modal(`<h2>${id?'Edit':'Tambah'} anggota</h2><label>Nama</label><input id="mn" value="${esc(m.name)}"><label>Email</label><input id="me" value="${esc(m.email)}"><label>Telepon</label><input id="mt" value="${esc(m.phone||'')}"><p><button class="btn p l" onclick="saveM(${id||0})">Simpan</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+function saveM(id){const o={name:$('mn').value.trim(),email:$('me').value.trim(),phone:$('mt').value};if(!o.name||!o.email)return toast('Nama dan email wajib');if(id)Object.assign(D.members.find(x=>x.id===id),o);else D.members.push({id:Date.now(),date:new Date().toLocaleDateString('id-ID'),...o});save();modal();render()}
+function editT(id){const t=id?D.tools.find(x=>x.id===id):{name:'',price:0,unit:'hari',img:img('#14532d','Foto alat')};tmp=t.img;modal(`<h2>${id?'Edit':'Tambah'} alat</h2><div class="row"><img id="pi" src="${esc(t.img||PH)}" style="width:96px;height:72px;object-fit:cover;border-radius:8px" alt=""><button class="btn" onclick="pick(d=>{tmp=d;$('pi').src=d})">Ganti foto</button></div><label>Nama</label><input id="tn" value="${esc(t.name)}"><label>Tarif (Rp)</label><input id="tp" type="number" value="${t.price}"><label>Satuan</label><input id="tu" value="${esc(t.unit)}"><p><button class="btn p l" onclick="saveT(${id||0})">Simpan</button> <button class="btn" onclick="modal()">Batal</button></p>`)}
+function saveT(id){const o={name:$('tn').value.trim(),price:+$('tp').value,unit:$('tu').value,img:tmp};if(!o.name)return toast('Nama wajib');if(id)Object.assign(D.tools.find(x=>x.id===id),o);else D.tools.push({id:Date.now(),...o});save();modal();render()}
+function render(){head();const p=pg();$('app').innerHTML=({beranda:pBeranda,tentang:pTentang,produk:pProduk,sewa:pSewa,kontak:pKontak,akun:pAkun,admin:pAdmin}[p]||pBeranda)()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();who();
+</script>
+</body>
+</html>
